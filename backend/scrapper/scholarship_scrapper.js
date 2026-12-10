@@ -77,8 +77,11 @@ async function scrapeListingPage(page) {
         ? "https://www.scholarships.com" + linkEl.getAttribute("href")
         : "";
 
-      const amountText =
-        row.querySelector("td:nth-child(3)")?.innerText?.trim() || "";
+      const amountText = (
+        row.querySelector("td:nth-child(3)")?.innerText || ""
+      )
+        .replace(/^\s*Amount:\s*/i, "")
+        .trim();
       const amountValue = amountText.startsWith("$")
         ? Number(amountText.replace(/[^0-9]/g, ""))
         : null;

@@ -1,0 +1,9 @@
+{
+  "name": "scholarship-finder",
+  "private": true,
+  "description": "Runs the backend and frontend together",
+  "scripts": {
+    "start": "start.bat",
+    "fetch": "curl -s http://localhost:5000/scholarships/fetch"
+  }
+}

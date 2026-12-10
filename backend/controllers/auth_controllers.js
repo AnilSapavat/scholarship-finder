@@ -13,7 +13,7 @@ async function signup(req, res) {
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = await User.create({ name, email, password: hashedPassword });
 
-    const token = jwt.sign({ id: user._id, email: user.email }, SECRET);
+    const token = jwt.sign({ id: user._id, email: user.email, name: user.name }, SECRET);
 
     res.status(201).json({
       token,
@@ -35,7 +35,7 @@ async function login(req, res) {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) return res.status(400).json({ message: "Invalid password" });
 
-    const token = jwt.sign({ id: user._id, email: user.email }, SECRET);
+    const token = jwt.sign({ id: user._id, email: user.email, name: user.name }, SECRET);
 
     res.status(200).json({ message: "Logged in successfully", token });
   } catch (err) {

@@ -79,6 +79,17 @@ npm install
 npm start
 
 # Frontend
-cd ../scholarship_finder
+cd ../frontend
 npm install
 npm start
+```
+
+### ⚡ Quick Start (Windows)
+
+Double-click **`start.bat`** in the project root, or run `npm start` from the root folder.
+It checks MongoDB, installs dependencies on first run, starts the backend (port 5000) and
+frontend (port 3000) in their own windows, and opens the app in the browser.
+
+Load scholarship data once (takes a few minutes): open http://localhost:5000/scholarships/fetch
+or run `npm run fetch`. To stop, close the Backend and Frontend windows.
+
